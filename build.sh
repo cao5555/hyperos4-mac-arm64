@@ -213,13 +213,17 @@ log "6/7 Applying persistent Vulkan & Liquid Glass patches to images/hyperos4/sy
 python3 -c '
 import struct
 
-# 1. Switch HyperOS 4 Flutter launcher from impelleropengl to impellervulkan
+# 1. Switch HyperOS 4 Flutter launcher to impellervulkan & enable 64-bit mediaserver
 sp = "work/hyperos4_patch_tmp/system_build.prop"
 s = open(sp, "r", encoding="utf-8", errors="replace").read()
 if "debug.flutter.renderer=impelleropengl" in s:
     s = s.replace("debug.flutter.renderer=impelleropengl", "debug.flutter.renderer=impellervulkan")
 elif "debug.flutter.renderer=" not in s:
     s += "\ndebug.flutter.renderer=impellervulkan\n"
+if "ro.mediaserver.64b.enable=" in s:
+    s = s.replace("ro.mediaserver.64b.enable=false", "ro.mediaserver.64b.enable=true")
+else:
+    s += "\nro.mediaserver.64b.enable=true\n"
 open(sp, "w", encoding="utf-8").write(s)
 
 # 2. Patch zygote_preload_graphics in libhwui.so (0x9eb848 -> b 0x9eb870)

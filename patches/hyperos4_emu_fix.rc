@@ -1,5 +1,6 @@
 # Persistent emulator fixes for HyperOS 4 on Apple Silicon ARM64
 on early-init
+    setprop ro.mediaserver.64b.enable true
     setprop persist.sys.sf.disable_blurs 0
     setprop persist.sys.background_blur_supported true
     setprop persist.sys.background_blur_status_default true
