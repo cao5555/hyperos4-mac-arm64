@@ -1,0 +1,39 @@
+# Persistent emulator fixes for HyperOS 4 on Apple Silicon ARM64
+on early-init
+    setprop persist.sys.sf.disable_blurs 0
+    setprop persist.sys.background_blur_supported true
+    setprop persist.sys.background_blur_status_default true
+    setprop persist.sys.background_blur_setting 1
+    setprop persist.sys.advanced_visual_release 5
+    setprop persist.miui.gpu.partition.enable false
+    setprop persist.sys.cam_fps_monitor_enable 0
+    setprop persist.sys.smartpower.display_camera_fps_enable false
+    setprop debug.flutter.renderer impellervulkan
+    setprop debug.hwui.renderer skiavk
+    setprop debug.renderengine.backend skiavkthreaded
+    setprop ro.hwui.use_vulkan true
+    setprop ro.surface_flinger.supports_background_blur 1
+
+on boot
+    setprop debug.flutter.renderer impellervulkan
+    setprop debug.hwui.renderer skiavk
+    setprop debug.renderengine.backend skiavkthreaded
+    setprop persist.sys.sf.disable_blurs 0
+    setprop persist.sys.background_blur_setting 1
+    setprop persist.sys.background_blur_supported true
+    setprop persist.sys.background_blur_status_default true
+    setprop persist.sys.advanced_visual_release 5
+    stop vendor.camera-provider-ranchu
+    stop vendor.camera-provider-ranchu.minigbm
+    stop vendor.camera-provider-2-7-google
+    start bt_vhci_forwarder
+
+on property:sys.boot_completed=1
+    setprop debug.flutter.renderer impellervulkan
+    setprop debug.hwui.renderer skiavk
+    stop vendor.camera-provider-ranchu
+    stop vendor.camera-provider-ranchu.minigbm
+    stop vendor.camera-provider-2-7-google
+    restart bt_vhci_forwarder
+    setprop service.bootanim.exit 1
+    stop bootanim

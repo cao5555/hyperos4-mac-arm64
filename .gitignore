@@ -1,0 +1,21 @@
+# Large binaries, SDKs, VM disks, and downloaded images (never commit)
+sdk/
+avd/
+android_user/
+tools/
+images/
+download/
+work/
+tmp/
+
+# Generic build & OS artifacts
+*.img
+*.zip
+*.tar.gz
+*.apk
+*.jar
+*.png
+*.jpg
+.DS_Store
+__pycache__/
+*.pyc
